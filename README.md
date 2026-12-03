@@ -13,7 +13,10 @@ own NAS.
 | `maprouter.php` | **Main application** — handles single and multiple routes, standalone locations, all tile layers and all URL parameters |
 | `mapbuilder.php` | Browser-based GUI for building maprouter.php URLs — no installation needed |
 | `maprouter-builder.py` | Interactive Python command-line script to build and open a maprouter.php URL |
-| `mapicons.html` | Visual reference sheet of all 854 available map icons with live filter search |
+| `mapicons.html` | Visual reference sheet of all 872 available map icons with live filter search |
+| `tools/make_icons.py` | Generator for new map icons in the same style as the `mapicons/` set (pure Python, no dependencies) |
+| `tools/icon_sheet.py` | Builds an enlarged (4×) contact sheet of icons for visual checking |
+| `tools/pngio.py` | Minimal pure-Python PNG reader/writer used by the icon tools |
 | `differences.md` | Comparison between the legacy `getroute.php` and `multiroute.php` (superseded by `maprouter.php`) |
 | `staticmap.php` | **Static image proxy** — returns a PNG map image via Mapbox Static API; accepts the same `route`/`location`/`color` parameters as `maprouter.php` |
 | `config.php` | Server-side configuration — holds the Mapbox API token for `staticmap.php` |
@@ -58,14 +61,41 @@ Example:
 If no routes or locations are provided, the app attempts to use the browser's geolocation API. If that fails, the map falls back to Amsterdam.
 
 ### 6. Available icons
-The `mapicons/` folder contains 854 icons for use as custom markers. Open `mapicons.html` in a browser for a searchable visual overview.
+The `mapicons/` folder contains 872 icons for use as custom markers. Open `mapicons.html` in a browser for a searchable visual overview.
 
 Icons can be referenced by their full URL, for example:
 ```
 https://yourdomain.com/mapicons/campfire.png
 ```
 
-Custom icons can be created with the included `.pxd` files (compatible with Pixelmator Pro, GIMP, or Photoshop).
+Custom icons can be created with the included `.pxd` files (compatible with Pixelmator Pro, GIMP, or Photoshop), or generated with the icon tool described below.
+
+#### Camping & outdoor icons
+
+These icons were generated with `tools/make_icons.py`:
+
+| Colour | Icons |
+|---|---|
+| Light green (tourism) | `tent`, `tipi`, `wildcamping`, `shelter`, `hammock`, `lantern`, `backpack`, `campingstove`, `firewood`, `axe`, `electric-hookup`, `lookout-tower`, `ranger` |
+| Orange (sports) | `canoe` |
+| Red (warning) | `nofire` |
+| Dark green (nature) | `pinetree` |
+
+#### Generating new icons
+
+`tools/make_icons.py` creates icons that match the existing set: a 32×37 px marker with a white pictogram and a 1 px outline in a darker shade of the marker colour (marker colour − 30). It copies the marker background from an existing icon of the chosen colour, clears the pictogram area and draws the new pictogram with anti-aliasing. It needs only plain Python 3: no Pillow or other packages.
+
+Each icon is one entry in the `GLYPHS` dictionary: a marker colour and a list of shapes (`circle`, `ellipse`, `rect`, `rrect`, `poly`, `line`, `ring`, `star`, `flame`, and `rot` to rotate a shape). Each shape is either added (`'+'`) or cut out (`'-'`). Coordinates are pixel positions in the 32×37 marker, and the pictogram should stay within roughly x 7–25 and y 7–25. The tool prints a warning when a pictogram gets too close to the marker edge. The available colours are `green`, `darkgreen`, `orange` and `red` (see `TEMPLATES`). To add another colour, map it to an existing icon of that colour.
+
+```
+python3 tools/make_icons.py --list                     # list defined icons and whether they exist
+python3 tools/make_icons.py --preview /tmp/sheet.png tent axe   # write a 4× preview sheet only
+python3 tools/make_icons.py                            # write all new icons, skip existing files
+python3 tools/make_icons.py tent axe                   # write only these icons
+python3 tools/make_icons.py --force tent               # overwrite an existing icon
+```
+
+Existing files are never overwritten unless `--force` is given. Whenever icons are written, the `ICONS` list in `mapicons.html` is regenerated from the contents of `mapicons/`.
 
 ### 7. Route colours
 Route lines can be customised with the `color` parameter. Pass a single colour or a JSON array; multiple colours are applied per segment in rotation. In multi-route mode, each `?color=` parameter applies to the corresponding route.
@@ -308,6 +338,9 @@ https://yourdomain.com/maprouter.php?route=[{"point":"Amsterdam"},{"point":"Utre
 | 2026-07-02 | Changed licence from MIT to PolyForm Noncommercial 1.0.0 — free for noncommercial use, commercial use requires separate permission |
 | 2026-07-02 | README: added an "API keys" chapter listing every required key, what it's for, where to sign up, and free-tier limits; also fixed a broken paragraph in the `staticmap.php` setup step |
 | 2026-09-03 | `mapbuilder.php`: added a live URL size badge next to the generated URL, color-coded as it approaches/exceeds the ~8KB URL length limit |
+| 2026-12-03 | Added 16 camping & outdoor icons (`tent`, `tipi`, `wildcamping`, `shelter`, `hammock`, `lantern`, `backpack`, `campingstove`, `firewood`, `axe`, `electric-hookup`, `lookout-tower`, `ranger`, `canoe`, `nofire`, `pinetree`) |
+| 2026-12-03 | Added `tools/make_icons.py` icon generator (with `icon_sheet.py` and `pngio.py`); it keeps the `mapicons.html` icon list in sync |
+| 2026-12-03 | `mapicons.html`: added the missing `fire-orange.png` and `fire-yellow.png` to the icon list |
 
 ---
 

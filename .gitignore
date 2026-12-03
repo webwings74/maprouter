@@ -12,3 +12,5 @@ config.js
 
 # Ignore environment files
 .env
+# Python cache
+__pycache__/
