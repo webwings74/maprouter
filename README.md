@@ -13,7 +13,7 @@ own NAS.
 | `maprouter.php` | **Main application** — handles single and multiple routes, standalone locations, all tile layers and all URL parameters |
 | `mapbuilder.php` | Browser-based GUI for building maprouter.php URLs — no installation needed |
 | `maprouter-builder.py` | Interactive Python command-line script to build and open a maprouter.php URL |
-| `mapicons.html` | Visual reference sheet of all 872 available map icons with live filter search |
+| `mapicons.html` | Visual reference sheet of all 892 available map icons with live filter search |
 | `tools/make_icons.py` | Generator for new map icons in the same style as the `mapicons/` set (pure Python, no dependencies) |
 | `tools/icon_sheet.py` | Builds an enlarged (4×) contact sheet of icons for visual checking |
 | `tools/pngio.py` | Minimal pure-Python PNG reader/writer used by the icon tools |
@@ -61,7 +61,7 @@ Example:
 If no routes or locations are provided, the app attempts to use the browser's geolocation API. If that fails, the map falls back to Amsterdam.
 
 ### 6. Available icons
-The `mapicons/` folder contains 872 icons for use as custom markers. Open `mapicons.html` in a browser for a searchable visual overview.
+The `mapicons/` folder contains 892 icons for use as custom markers. Open `mapicons.html` in a browser for a searchable visual overview.
 
 Icons can be referenced by their full URL, for example:
 ```
@@ -81,11 +81,24 @@ These icons were generated with `tools/make_icons.py`:
 | Red (warning) | `nofire` |
 | Dark green (nature) | `pinetree` |
 
+#### Aviation icons
+
+These icons were also generated with `tools/make_icons.py`. They add to the existing set (`airport`, `airport_terminal`, `helicopter`, `helipad` and others):
+
+| Colour | Icons |
+|---|---|
+| Brown (transport) | `departures`, `arrivals`, `controltower`, `windsock`, `hangar`, `airstrip`, `seaplane`, `glider`, `avfuel`, `baggageclaim`, `checkin`, `flightschool`, `gyrocopter`, `beacon` (VOR beacon), `zeppelin` |
+| Light green (tourism) | `planespotting` |
+| Purple (culture) | `aviationmuseum` |
+| Orange (sports) | `skydiving` |
+| Red (warning) | `nodrone` |
+| Blue | `dronezone` |
+
 #### Generating new icons
 
 `tools/make_icons.py` creates icons that match the existing set: a 32×37 px marker with a white pictogram and a 1 px outline in a darker shade of the marker colour (marker colour − 30). It copies the marker background from an existing icon of the chosen colour, clears the pictogram area and draws the new pictogram with anti-aliasing. It needs only plain Python 3: no Pillow or other packages.
 
-Each icon is one entry in the `GLYPHS` dictionary: a marker colour and a list of shapes (`circle`, `ellipse`, `rect`, `rrect`, `poly`, `line`, `ring`, `star`, `flame`, and `rot` to rotate a shape). Each shape is either added (`'+'`) or cut out (`'-'`). Coordinates are pixel positions in the 32×37 marker, and the pictogram should stay within roughly x 7–25 and y 7–25. The tool prints a warning when a pictogram gets too close to the marker edge. The available colours are `green`, `darkgreen`, `orange` and `red` (see `TEMPLATES`). To add another colour, map it to an existing icon of that colour.
+Each icon is one entry in the `GLYPHS` dictionary: a marker colour and a list of shapes (`circle`, `ellipse`, `rect`, `rrect`, `poly`, `line`, `ring`, `star`, `flame`, and `rot` to rotate a shape). Each shape is either added (`'+'`) or cut out (`'-'`). Coordinates are pixel positions in the 32×37 marker, and the pictogram should stay within roughly x 7–25 and y 7–25. The tool prints a warning when a pictogram gets too close to the marker edge. The available colours are `green`, `darkgreen`, `orange`, `red`, `brown`, `blue` and `purple` (see `TEMPLATES`). To add another colour, map it to an existing icon of that colour.
 
 ```
 python3 tools/make_icons.py --list                     # list defined icons and whether they exist
@@ -340,6 +353,7 @@ https://yourdomain.com/maprouter.php?route=[{"point":"Amsterdam"},{"point":"Utre
 | 2026-09-03 | `mapbuilder.php`: added a live URL size badge next to the generated URL, color-coded as it approaches/exceeds the ~8KB URL length limit |
 | 2026-12-03 | Added 16 camping & outdoor icons (`tent`, `tipi`, `wildcamping`, `shelter`, `hammock`, `lantern`, `backpack`, `campingstove`, `firewood`, `axe`, `electric-hookup`, `lookout-tower`, `ranger`, `canoe`, `nofire`, `pinetree`) |
 | 2026-12-03 | Added `tools/make_icons.py` icon generator (with `icon_sheet.py` and `pngio.py`); it keeps the `mapicons.html` icon list in sync |
+| 2026-12-03 | Added 20 aviation icons (`departures`, `arrivals`, `controltower`, `windsock`, `hangar`, `airstrip`, `seaplane`, `glider`, `avfuel`, `baggageclaim`, `checkin`, `flightschool`, `gyrocopter`, `beacon`, `planespotting`, `aviationmuseum`, `skydiving`, `zeppelin`, `nodrone`, `dronezone`); icon tool gained brown, blue and purple markers |
 | 2026-12-03 | `mapicons.html`: added the missing `fire-orange.png` and `fire-yellow.png` to the icon list |
 
 ---

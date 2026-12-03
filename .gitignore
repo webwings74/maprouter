@@ -3,6 +3,7 @@ node_modules/
 
 # Ignore config.js to prevent API keys from being uploaded
 config.js
+upload.txt
 
 # Ignore system files
 .DS_Store
@@ -12,5 +13,6 @@ config.js
 
 # Ignore environment files
 .env
+
 # Python cache
 __pycache__/
